@@ -1,0 +1,12 @@
+name: Keep AI Trading Lab Alive
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Dashboard
+        run: curl -fsS https://ai-trading-lab-qm20.onrender.com/ > /dev/null
